@@ -1,0 +1,70 @@
+{
+  "name": "cline-chat-extension",
+  "displayName": "Cline Chat",
+  "description": "A simple chat interface for Cline",
+  "version": "0.1.0",
+  "publisher": "example-publisher",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:clineChat.openChat",
+    "onView:clineChat.chatView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "clineChat.openChat",
+        "title": "Open Cline Chat"
+      },
+      {
+        "command": "clineChat.sendMessage",
+        "title": "Send Message to Cline"
+      },
+      {
+        "command": "clineChat.clearHistory",
+        "title": "Clear Chat History"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "clineChat",
+          "title": "Cline Chat",
+          "icon": "resources/chat-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "clineChat": [
+        {
+          "type": "webview",
+          "id": "clineChat.chatView",
+          "name": "Chat",
+          "contextualTitle": "Cline Chat"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^14.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^5.0.0",
+    "@typescript-eslint/parser": "^5.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^4.0.0"
+  },
+  "extensionDependencies": [
+    "saoudrizwan.claude-dev"
+  ]
+}

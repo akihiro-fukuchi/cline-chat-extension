@@ -1,0 +1,26 @@
+{
+  "name": "VS Code Extension Dev Environment",
+  "image": "mcr.microsoft.com/vscode/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "16"
+    }
+  },
+  "onCreateCommand": ".devcontainer/onCreate.sh",
+  "postCreateCommand": "npm install -g vsce",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh"
+      },
+      "extensions": [
+        "saoudrizwan.claude-dev@3.7.1"
+      ]
+    }
+  },
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=${localEnv:HOME}/.zshrc,target=/home/vscode/.zshrc,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.zshrc.local,target=/home/vscode/.zshrc.local,type=bind,consistency=cached"
+  ]
+}
